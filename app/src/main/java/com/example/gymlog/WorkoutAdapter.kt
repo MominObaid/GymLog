@@ -105,5 +105,3 @@ class WorkoutAdapter(private val listener: OnItemClickListener) : RecyclerView.A
 
 
 
-
-
