@@ -359,3 +359,4 @@ class WorkoutSessionFragment : Fragment() {
         _binding = null
     }
 }
+
