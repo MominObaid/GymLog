@@ -42,7 +42,7 @@ Designed specifically for real-world gym environments, GymLog provides **large, 
 
 ## 🏗️ Architecture & Technology Stack
 
-GymLog adheres strictly to **Android Recommended Architecture Guidelines** (MVVM, Clean Architecture, Repository Pattern).
+GymLog adheres strictly to **Android Recommended Architecture Guidelines** (MVVM, Clean Architecture, _Repository Pattern_).
 
 | Layer / Domain | Technology Used |
 | :--- | :--- |
