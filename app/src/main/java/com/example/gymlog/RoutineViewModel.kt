@@ -181,7 +181,7 @@ class RoutineViewModel @Inject constructor(
                         _workoutAnalysis.value = summary
                     }
                 } catch (e: Exception) {
-                    _workoutAnalysis.value = jsonResponse // Fallback to raw if parsing fails.
+                    _workoutAnalysis.value = jsonResponse // Fallback to raw if parsing fails
                 }
             }
         }
