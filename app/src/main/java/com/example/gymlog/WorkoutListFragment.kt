@@ -87,7 +87,7 @@ class WorkoutListFragment : Fragment(), WorkoutAdapter.OnItemClickListener {
                                 (activity as? MainActivity)?.findViewById<BottomNavigationView>(R.id.bottomNavigation)?.selectedItemId = R.id.nav_routines
                             }
                         }
-                        // Dashboard data observer will fill in the routine name/details
+                        // Dashboard data observer will fill in the routine name/detail
                     }
                 }
             }
