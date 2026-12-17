@@ -126,7 +126,7 @@ class WorkoutDetailActivity : AppCompatActivity() {
                 true
             }
 
-            android.R.id.home -> { // Handle back button press
+            android.R.id.home -> { // Handle back button press with the same behavior as onBackPressed
                 onBackPressedDispatcher.onBackPressed()
                 true
             }
