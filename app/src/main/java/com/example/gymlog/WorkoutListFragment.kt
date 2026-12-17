@@ -75,7 +75,7 @@ class WorkoutListFragment : Fragment(), WorkoutAdapter.OnItemClickListener {
                             }
                         }
                     } else {
-                        // Restore original listener and data will be handled by observeDashboardData
+                        // Restores original listener and data will be handled by observeDashboardData
                         binding.btnStartTodayWorkout.text = getString(R.string.start_workout)
                         binding.btnStartTodayWorkout.setOnClickListener {
                             routineViewModel.todayWorkout.value?.let { today ->
