@@ -120,12 +120,12 @@ class ExerciseGuideFragment : Fragment() {
             // First try launching native YouTube app if installed
             val appIntent = Intent(Intent.ACTION_VIEW, Uri.parse("vnd.youtube:${guide.youtubeVideoId}"))
             startActivity(appIntent)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             // Fallback to web browser
             val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(guide.videoUrl))
             try {
                 startActivity(webIntent)
-            } catch (ex: Exception) {
+            } catch (_: Exception) {
                 Toast.makeText(requireContext(), "Unable to open video link.", Toast.LENGTH_SHORT).show()
             }
         }
