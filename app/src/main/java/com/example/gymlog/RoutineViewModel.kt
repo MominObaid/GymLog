@@ -180,7 +180,7 @@ class RoutineViewModel @Inject constructor(
                         """.trimIndent()
                         _workoutAnalysis.value = summary
                     }
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     _workoutAnalysis.value = jsonResponse // Fallback to raw if parsing fails
                 }
             }
