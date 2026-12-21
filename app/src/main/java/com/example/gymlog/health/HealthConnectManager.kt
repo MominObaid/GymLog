@@ -18,20 +18,9 @@ import javax.inject.Singleton
 
 @Singleton
 class HealthConnectManager @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context,
 ) {
     private val healthConnectClient by lazy { HealthConnectClient.getOrCreate(context) }
-
-    suspend fun hasAllPermissions(): Boolean {
-        val permissions = setOf(
-            HealthPermission.getReadPermission(StepsRecord::class),
-            HealthPermission.getReadPermission(WeightRecord::class),
-            HealthPermission.getReadPermission(SleepSessionRecord::class),
-            HealthPermission.getWritePermission(ExerciseSessionRecord::class)
-        )
-        val granted = healthConnectClient.permissionController.getGrantedPermissions()
-        return granted.containsAll(permissions)
-    }
 
     fun getPermissions() = setOf(
         HealthPermission.getReadPermission(StepsRecord::class),
@@ -39,6 +28,11 @@ class HealthConnectManager @Inject constructor(
         HealthPermission.getReadPermission(SleepSessionRecord::class),
         HealthPermission.getWritePermission(ExerciseSessionRecord::class)
     )
+
+    suspend fun hasAllPermissions(): Boolean {
+        val granted = healthConnectClient.permissionController.getGrantedPermissions()
+        return granted.containsAll(getPermissions())
+    }
 
     suspend fun readSteps(startTime: Instant, endTime: Instant): Long {
         return try {
@@ -49,7 +43,7 @@ class HealthConnectManager @Inject constructor(
                 )
             )
             response.records.sumOf { it.count }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             0L
         }
     }
@@ -65,7 +59,7 @@ class HealthConnectManager @Inject constructor(
                 )
             )
             response.records.firstOrNull()?.weight?.inKilograms
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
@@ -81,7 +75,7 @@ class HealthConnectManager @Inject constructor(
             response.records.sumOf { record ->
                 java.time.Duration.between(record.startTime, record.endTime).toMinutes().toDouble() / 60.0
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             0.0
         }
     }
@@ -104,7 +98,7 @@ class HealthConnectManager @Inject constructor(
                 metadata = Metadata()
             )
             healthConnectClient.insertRecords(listOf(record))
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             // Log error
         }
     }
