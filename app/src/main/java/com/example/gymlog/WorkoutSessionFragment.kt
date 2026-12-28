@@ -318,7 +318,6 @@ class WorkoutSessionFragment : Fragment() {
             itemAnimator = null // Disable animations to prevent focus loss during surgical updates
         }
     }
-
     private fun showChangeTimerDialog() {
         val input = android.widget.EditText(requireContext()).apply {
             hint = "Seconds"
